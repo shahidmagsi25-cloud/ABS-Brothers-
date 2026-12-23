@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABS Brothers Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Montserrat,Arial;background:#090909;color:#fff}
+:root{--gold:#d6ad55;--panel:#181818}
+header{background:#111;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #514326}
+.logo{font-weight:800;font-size:20px}
+.logo span{color:var(--gold)}
+button{cursor:pointer;font-family:inherit;font-weight:700}
+.btn{background:var(--gold);color:#111;border:0;padding:11px 16px;border-radius:7px}
+.outline{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 14px;border-radius:7px}
+.container{max-width:1100px;margin:auto;padding:25px 4%}
+.panel{background:var(--panel);border:1px solid #39301d;border-radius:10px;padding:20px;margin-bottom:18px}
+h2{font-size:21px;margin-bottom:16px}
+.gold{color:var(--gold)}
+input,select{width:100%;padding:13px;margin:7px 0;background:#292929;color:white;border:1px solid #555;border-radius:7px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.stat{background:#202020;padding:20px;border-radius:9px}
+.stat strong{display:block;color:var(--gold);font-size:24px;margin-bottom:7px}
+.stat small{color:#aaa}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #393939;font-size:12px}
+th{color:var(--gold)}
+.table-wrap{overflow-x:auto}
+.hidden{display:none!important}
+.login{max-width:400px;margin:70px auto;padding:25px}
+.msg{color:#ff7777;font-size:12px;margin:8px 0}
+.section-title{margin-bottom:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.container{padding:18px 4%}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ABS <span>BROTHERS</span> | ADMIN</div>
+ <button class="outline" onclick="logout()">Logout</button>
+</header>
+
+<section id="loginScreen" class="login panel">
+ <h2 class="gold">ADMIN LOGIN</h2>
+ <p style="color:#aaa;font-size:13px">Enter your administrator password.</p>
+ <input id="password" type="password" placeholder="Admin Password">
+ <button class="btn" style="width:100%;margin-top:10px" onclick="login()">LOGIN</button>
+ <p id="loginMessage" class="msg"></p>
+</section>
+
+<main id="dashboard" class="container hidden">
+
+ <h2>Welcome to <span class="gold">Dashboard</span></h2>
+
+ <div class="grid" style="margin-bottom:22px">
+  <div class="stat"><strong id="totalMobiles">0</strong><small>Total Mobiles</small></div>
+  <div class="stat"><strong id="totalSales">Rs. 0</strong><small>Total Cash Sales</small></div>
+  <div class="stat"><strong id="totalPlans">0</strong><small>Installment Records</small></div>
+ </div>
+
+ <section class="panel">
+  <h2 class="gold">Add / Update Mobile</h2>
+  <input id="mobileName" placeholder="Mobile Name">
+  <input id="mobilePrice" type="number" placeholder="Mobile Price (PKR)">
+  <input id="mobileStorage" placeholder="Storage e.g. 128GB">
+  <input id="mobileImage" placeholder="Image URL (optional)">
+  <div class="actions">
+   <button class="btn" onclick="saveMobile()">SAVE MOBILE</button>
+   <button class="outline" onclick="clearForm()">CLEAR</button>
+  </div>
+  <p id="mobileMessage" class="msg"></p>
+ </section>
+
+ <section class="panel">
+  <h2 class="gold">Mobile Inventory</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Mobile</th><th>Price</th><th>Storage</th><th>Actions</th></tr></thead>
+    <tbody id="mobileTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 class="gold">Record a Sale</h2>
+  <input id="saleCustomer" placeholder="Customer Name">
+  <input id="salePhone" placeholder="Customer Phone">
+  <select id="saleMobile"></select>
+  <input id="saleAmount" type="number" placeholder="Sale Amount (PKR)">
+  <button class="btn" onclick="recordSale()">SAVE CASH SALE</button>
+  <p id="saleMessage" class="msg"></p>
+ </section>
+
+ <section class="panel">
+  <h2 class="gold">Installment Record</h2>
+  <input id="planCustomer" placeholder="Customer Name">
+  <input id="planPhone" placeholder="Customer Phone">
+  <select id="planMobile"></select>
+  <input id="planTotal" type="number" placeholder="Total Mobile Price">
+  <input id="planAdvance" type="number" placeholder="Advance Payment">
+  <input id="planMonths" type="number" placeholder="Number of Months">
+  <button class="btn" onclick="recordPlan()">SAVE INSTALLMENT</button>
+  <p id="planMessage" class="msg"></p>
+ </section>
+
+ <section class="panel">
+  <h2 class="gold">Installment Payments</h2>
+  <input id="paymentId" type="number" placeholder="Installment Record ID">
+  <input id="paymentAmount" type="number" placeholder="Payment Amount (PKR)">
+  <button class="btn" onclick="recordPayment()">RECORD PAYMENT</button>
+  <p id="paymentMessage" class="msg"></p>
+  <div class="table-wrap" style="margin-top:15px">
+   <table>
+    <thead><tr><th>ID</th><th>Customer</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Monthly</th></tr></thead>
+    <tbody id="planTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2 class="gold">Sales History</h2>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Customer</th><th>Mobile</th><th>Amount</th><th>Date</th></tr></thead>
+    <tbody id="salesTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <button class="outline" onclick="logout()">LOGOUT</button>
+</main>
+
+<script>
+// DEMO ADMIN PASSWORD. Change before public deployment.
+const ADMIN_PASSWORD="ABS12345";
+
+let mobiles=JSON.parse(localStorage.getItem("abs_mobiles")||"[]");
+let sales=JSON.parse(localStorage.getItem("abs_sales")||"[]");
+let plans=JSON.parse(localStorage.getItem("abs_plans")||"[]");
+let editingId=null;
+
+function saveData(){
+ localStorage.setItem("abs_mobiles",JSON.stringify(mobiles));
+ localStorage.setItem("abs_sales",JSON.stringify(sales));
+ localStorage.setItem("abs_plans",JSON.stringify(plans));
+}
+
+function login(){
+ if(document.getElementById("password").value===ADMIN_PASSWORD){
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  render();
+ }else{
+  document.getElementById("loginMessage").textContent="Incorrect password.";
+ }
+}
+
+function logout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginScreen").classList.remove("hidden");
+ document.getElementById("password").value="";
+}
+
+function clearForm(){
+ editingId=null;
+ ["mobileName","mobilePrice","mobileStorage","mobileImage"].forEach(id=>document.getElementById(id).value="");
+}
+
+function saveMobile(){
+ const name=document.getElementById("mobileName").value.trim();
+ const price=Number(document.getElementById("mobilePrice").value);
+ const storage=document.getElementById("mobileStorage").value.trim();
+ const image=document.getElementById("mobileImage").value.trim();
+
+ if(!name||price<=0||!storage){
+  document.getElementById("mobileMessage").textContent="Enter name, valid price and storage.";
+  return;
+ }
+
+ if(editingId!==null){
+  const item=mobiles.find(m=>m.id===editingId);
+  if(item)Object.assign(item,{name,price,storage,image});
+ }else{
+  mobiles.push({id:Date.now(),name,price,storage,image});
+ }
+
+ saveData();clearForm();render();
+ document.getElementById("mobileMessage").textContent="Mobile saved successfully.";
+}
+
+function editMobile(id){
+ const m=mobiles.find(x=>x.id===id);
+ if(!m)return;
+ editingId=id;
+ document.getElementById("mobileName").value=m.name;
+ document.getElementById("mobilePrice").value=m.price;
+ document.getElementById("mobileStorage").value=m.storage;
+ document.getElementById("mobileImage").value=m.image||"";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteMobile(id){
+ if(!confirm("Delete this mobile?"))return;
+ mobiles=mobiles.filter(m=>m.id!==id);
+ saveData();render();
+}
+
+function recordSale(){
+ const customer=document.getElementById("saleCustomer").value.trim();
+ const phone=document.getElementById("salePhone").value.trim();
+ const mobileId=Number(document.getElementById("saleMobile").value);
+ const amount=Number(document.getElementById("saleAmount").value);
+ const mobile=mobiles.find(m=>m.id===mobileId);
+
+ if(!customer||!phone||!mobile||amount<=0){
+  document.getElementById("saleMessage").textContent="Complete all sale details.";
+  return;
+ }
+
+ sales.push({customer,phone,mobile:mobile.name,amount,date:new Date().toLocaleDateString()});
+ saveData();render();
+ document.getElementById("saleMessage").textContent="Cash sale recorded.";
+}
+
+function recordPlan(){
+ const customer=document.getElementById("planCustomer").value.trim();
+ const phone=document.getElementById("planPhone").value.trim();
+ const mobile=mobiles.find(m=>m.id===Number(document.getElementById("planMobile").value));
+ const total=Number(document.getElementById("planTotal").value);
+ const advance=Number(document.getElementById("planAdvance").value);
+ const months=Number(document.getElementById("planMonths").value);
+
+ if(!customer||!phone||!mobile||total<=0||advance<0||advance>=total||months<=0){
+  document.getElementById("planMessage").textContent="Check all details. Advance must be less than total price.";
+  return;
+ }
+
+ plans.push({id:Date.now(),customer,phone,mobile:mobile.name,total,paid:advance,months,monthly:(total-advance)/months});
+ saveData();render();
+ document.getElementById("planMessage").textContent="Installment record saved.";
+}
+
+function recordPayment(){
+ const id=Number(document.getElementById("paymentId").value);
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const plan=plans.find(p=>p.id===id);
+
+ if(!plan||amount<=0||plan.paid+amount>plan.total){
+  document.getElementById("paymentMessage").textContent="Invalid ID or payment amount.";
+  return;
+ }
+ plan.paid+=amount;
+ saveData();render();
+ document.getElementById("paymentMessage").textContent="Payment recorded.";
+}
+
+function render(){
+ document.getElementById("totalMobiles").textContent=mobiles.length;
+ document.getElementById("totalSales").textContent="Rs. "+sales.reduce((s,x)=>s+x.amount,0).toLocaleString();
+ document.getElementById("totalPlans").textContent=plans.length;
+
+ document.getElementById("mobileTable").innerHTML=mobiles.map(m=>
+ `<tr><td>${escapeHTML(m.name)}</td><td>Rs. ${m.price.toLocaleString()}</td><td>${escapeHTML(m.storage)}</td><td><button class="outline" onclick="editMobile(${m.id})">Edit</button> <button class="outline" onclick="deleteMobile(${m.id})">Delete</button></td></tr>`
+ ).join("");
+
+ const options=mobiles.map(m=>`<option value="${m.id}">${escapeHTML(m.name)}</option>`).join("");
+ document.getElementById("saleMobile").innerHTML=options;
+ document.getElementById("planMobile").innerHTML=options;
+
+ document.getElementById("salesTable").innerHTML=sales.map(s=>
+ `<tr><td>${escapeHTML(s.customer)}</td><td>${escapeHTML(s.mobile)}</td><td>Rs. ${s.amount.toLocaleString()}</td><td>${escapeHTML(s.date)}</td></tr>`
+ ).join("");
+
+ document.getElementById("planTable").innerHTML=plans.map(p=>
+ `<tr><td>${p.id}</td><td>${escapeHTML(p.customer)}</td><td>${p.total.toLocaleString()}</td><td>${p.paid.toLocaleString()}</td><td>${(p.total-p.paid).toLocaleString()}</td><td>${p.monthly.toFixed(0).toLocaleString()}</td></tr>`
+ ).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+</script>
+</body>
+</html>
