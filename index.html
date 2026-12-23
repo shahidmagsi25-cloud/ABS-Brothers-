@@ -2,172 +2,337 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>ABS Brothers - Mobile Store</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f6f8;
-      color: #172033;
-    }
-    header {
-      background: #101827;
-      color: white;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { font-size: 24px; font-weight: bold; }
-    .logo span { color: #f5a623; }
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 11px 16px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .language { background: white; }
-    nav {
-      background: white;
-      padding: 15px;
-      display: flex;
-      justify-content: center;
-      gap: 25px;
-    }
-    nav a { color: #172033; text-decoration: none; }
-    .hero {
-      background: #182943;
-      color: white;
-      margin: 20px;
-      padding: 45px 25px;
-      border-radius: 15px;
-    }
-    .hero h1 { font-size: 35px; }
-    .hero button, .buy {
-      background: #f5a623;
-      color: #172033;
-    }
-    .container { padding: 20px; }
-    .products {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-    .card {
-      background: white;
-      padding: 18px;
-      border-radius: 13px;
-      box-shadow: 0 3px 12px #00000010;
-    }
-    .phone {
-      background: #edf0f5;
-      border-radius: 10px;
-      padding: 30px;
-      text-align: center;
-      font-size: 55px;
-    }
-    .price { font-size: 21px; font-weight: bold; }
-    .card button { margin-top: 8px; }
-    .installment {
-      background: #182943;
-      color: white;
-      width: 100%;
-    }
-    footer {
-      background: #101827;
-      color: white;
-      padding: 25px;
-      text-align: center;
-      margin-top: 30px;
-    }
-    @media(max-width:650px) {
-      .products { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 27px; }
-      nav { gap: 12px; flex-wrap: wrap; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABS Brothers | Luxury Mobiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Montserrat',sans-serif;
+ background:#090909;color:#f5f5f5;
+}
+:root{--gold:#d6ad55;--black:#090909;--panel:#171717}
+header{
+ background:#111;padding:17px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #39301d;
+ position:sticky;top:0;z-index:10
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+button{font-family:inherit;cursor:pointer;font-weight:700}
+.gold-btn{
+ background:var(--gold);color:#111;border:0;
+ border-radius:7px;padding:12px 17px
+}
+.outline-btn{
+ background:transparent;color:var(--gold);
+ border:1px solid var(--gold);border-radius:7px;
+ padding:11px 15px
+}
+nav{
+ display:flex;justify-content:center;gap:25px;
+ flex-wrap:wrap;padding:15px;background:#111
+}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--gold)}
+.hero{
+ margin:25px 5%;padding:55px 30px;
+ background:linear-gradient(120deg,#1b1b1b,#090909);
+ border:1px solid #4b3b1d;border-radius:14px
+}
+.hero small{color:var(--gold);letter-spacing:3px}
+.hero h1{font-size:40px;margin:15px 0;line-height:1.25}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#aaa;line-height:1.8;margin-bottom:23px}
+.section{padding:25px 5%}
+.section-title{font-size:25px;margin-bottom:8px}
+.section-title span{color:var(--gold)}
+.muted{color:#999;font-size:13px;line-height:1.7}
+.search{
+ width:100%;max-width:450px;padding:14px;
+ margin:20px 0;background:#171717;
+ color:white;border:1px solid #514326;
+ border-radius:8px;font-family:inherit
+}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.filter{
+ background:#191919;color:#ddd;border:1px solid #393939;
+ padding:11px 17px;border-radius:7px
+}
+.filter.active{background:var(--gold);color:#111}
+.products{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+ background:var(--panel);border:1px solid #38302a;
+ border-radius:12px;padding:17px
+}
+.phone{
+ height:180px;background:linear-gradient(145deg,#282828,#111);
+ border-radius:9px;display:flex;align-items:center;
+ justify-content:center;font-size:65px;margin-bottom:16px
+}
+.tag{
+ display:inline-block;color:var(--gold);
+ font-size:10px;letter-spacing:1px;margin-bottom:10px
+}
+.card h3{font-size:17px;margin-bottom:8px}
+.price{color:var(--gold);font-size:21px;font-weight:800;margin:13px 0}
+.card-actions{display:flex;gap:8px}
+.card-actions button{flex:1;font-size:11px;padding:12px 5px}
+.panel{
+ background:#171717;border:1px solid #39301d;
+ padding:23px;border-radius:12px;margin-top:18px
+}
+.panel h2{margin-bottom:12px}
+.panel p{color:#aaa;line-height:1.8;font-size:13px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+ margin-top:18px
+}
+.stat{background:#202020;padding:18px;border-radius:9px}
+.stat strong{color:var(--gold);font-size:20px;display:block}
+.stat small{color:#aaa}
+footer{
+ text-align:center;padding:30px;background:#111;
+ color:#aaa;margin-top:35px;font-size:12px
+}
+footer span{color:var(--gold)}
+.modal{
+ display:none;position:fixed;inset:0;background:#000c;
+ z-index:30;align-items:center;justify-content:center;padding:15px
+}
+.modal-box{
+ width:100%;max-width:420px;background:#181818;
+ border:1px solid var(--gold);padding:23px;border-radius:12px
+}
+.modal-box h2{color:var(--gold);margin-bottom:15px}
+.modal-box input,.modal-box select{
+ width:100%;padding:13px;margin:7px 0;
+ background:#292929;color:white;border:1px solid #555;
+ border-radius:7px;font-family:inherit
+}
+.modal-box button{width:100%;margin-top:10px;padding:13px}
+.close{background:#333;color:white;border:0;border-radius:7px}
+#adminArea{display:none}
+@media(max-width:700px){
+ .products{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:31px}
+ nav{gap:15px}
+}
+@media(max-width:480px){
+ .products{grid-template-columns:1fr}
+ .hero{padding:35px 20px}
+ .hero h1{font-size:29px}
+ .stats{grid-template-columns:1fr}
+ .logo{font-size:18px}
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo">ABS <span>BROTHERS</span></div>
-  <button class="language" onclick="changeLanguage()">اردو</button>
+ <div class="logo">ABS <span>BROTHERS</span></div>
+ <button class="outline-btn" onclick="openAdmin()">ADMIN</button>
 </header>
 
 <nav>
-  <a href="#">Home</a>
-  <a href="#offers">Mobile Offers</a>
-  <a href="#installments">Installments</a>
-  <a href="#contact">Contact</a>
+ <a href="#">HOME</a>
+ <a href="#mobiles">MOBILES</a>
+ <a href="#installments">INSTALLMENTS</a>
+ <a href="#contact">CONTACT</a>
 </nav>
 
 <section class="hero">
-  <h1>Welcome to ABS Brothers</h1>
-  <p>Latest Smartphones at Great Prices</p>
-  <button onclick="location.href='#offers'">Explore Mobiles</button>
+ <small>WELCOME TO ABS BROTHERS</small>
+ <h1>Experience <span>Luxury.</span><br>Choose Your Mobile.</h1>
+ <p>Premium smartphones. Great prices. Easy installment plans.</p>
+ <button class="gold-btn" onclick="location.href='#mobiles'">EXPLORE MOBILES →</button>
 </section>
 
-<section class="container" id="offers">
-  <h2>Today's Top 3 Mobile Offers</h2>
-  <div class="products">
+<section class="section" id="mobiles">
+ <h2 class="section-title">FEATURED <span>MOBILES</span></h2>
+ <p class="muted">Our top three mobile offers.</p>
 
-    <div class="card">
-      <div class="phone">📱</div>
-      <h3>Samsung Galaxy</h3>
-      <p>128GB Storage</p>
-      <div class="price">Rs. 59,999</div>
-      <button class="buy" onclick="buyMobile('Samsung Galaxy')">Buy Now</button>
-      <button class="installment" onclick="buyMobile('Samsung Galaxy - Installment')">Installments</button>
-    </div>
+ <input class="search" id="search" placeholder="Search mobile..." oninput="filterProducts()">
 
-    <div class="card">
-      <div class="phone">📱</div>
-      <h3>Infinix Note</h3>
-      <p>256GB Storage</p>
-      <div class="price">Rs. 49,999</div>
-      <button class="buy" onclick="buyMobile('Infinix Note')">Buy Now</button>
-      <button class="installment" onclick="buyMobile('Infinix Note - Installment')">Installments</button>
-    </div>
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('all',this)">All Mobiles</button>
+  <button class="filter" onclick="setFilter('cash',this)">Cash Sale</button>
+  <button class="filter" onclick="setFilter('installment',this)">Installments</button>
+ </div>
 
-    <div class="card">
-      <div class="phone">📱</div>
-      <h3>Redmi Note</h3>
-      <p>128GB Storage</p>
-      <div class="price">Rs. 44,999</div>
-      <button class="buy" onclick="buyMobile('Redmi Note')">Buy Now</button>
-      <button class="installment" onclick="buyMobile('Redmi Note - Installment')">Installments</button>
-    </div>
+ <div class="products" id="products">
 
+  <div class="card" data-name="Samsung Galaxy">
+   <div class="phone">📱</div>
+   <div class="tag">★ FEATURED OFFER</div>
+   <h3>Samsung Galaxy</h3>
+   <p class="muted">128GB Storage</p>
+   <div class="price">Rs. 59,999</div>
+   <div class="card-actions">
+    <button class="gold-btn" onclick="openOrder('Samsung Galaxy','Cash')">Cash</button>
+    <button class="outline-btn" onclick="openOrder('Samsung Galaxy','Installment')">Installment</button>
+   </div>
   </div>
+
+  <div class="card" data-name="Infinix Note">
+   <div class="phone">📱</div>
+   <div class="tag">★ BEST VALUE</div>
+   <h3>Infinix Note</h3>
+   <p class="muted">256GB Storage</p>
+   <div class="price">Rs. 49,999</div>
+   <div class="card-actions">
+    <button class="gold-btn" onclick="openOrder('Infinix Note','Cash')">Cash</button>
+    <button class="outline-btn" onclick="openOrder('Infinix Note','Installment')">Installment</button>
+   </div>
+  </div>
+
+  <div class="card" data-name="Redmi Note">
+   <div class="phone">📱</div>
+   <div class="tag">★ POPULAR</div>
+   <h3>Redmi Note</h3>
+   <p class="muted">128GB Storage</p>
+   <div class="price">Rs. 44,999</div>
+   <div class="card-actions">
+    <button class="gold-btn" onclick="openOrder('Redmi Note','Cash')">Cash</button>
+    <button class="outline-btn" onclick="openOrder('Redmi Note','Installment')">Installment</button>
+   </div>
+  </div>
+
+ </div>
 </section>
 
-<section class="container" id="installments">
-  <h2>Easy Installment Plans</h2>
-  <p>Buy your favourite mobile with an advance payment and monthly installments.</p>
+<section class="section" id="installments">
+ <div class="panel">
+  <h2>Easy <span style="color:#d6ad55">Installments</span></h2>
+  <p>Get your favourite smartphone with an advance payment and monthly installment plan. Contact ABS Brothers for details.</p>
+  <br>
+  <button class="gold-btn" onclick="openOrder('Mobile of your choice','Installment')">APPLY NOW</button>
+ </div>
 </section>
 
-<section class="container" id="contact">
-  <h2>Contact ABS Brothers</h2>
-  <p>WhatsApp ordering will be connected in the next step.</p>
+<section class="section" id="contact">
+ <div class="panel">
+  <h2>ABS Brothers</h2>
+  <p>Premium Mobile Store | Cash Sale | Easy Installments</p>
+  <p>Contact us through WhatsApp to place your order.</p>
+ </div>
 </section>
+
+<section class="section" id="adminArea">
+ <h2 class="section-title">ADMIN <span>DASHBOARD</span></h2>
+ <p class="muted">Basic dashboard preview. Secure admin login and database will be added in a later step.</p>
+ <div class="stats">
+  <div class="stat"><strong>3</strong><small>Featured Mobiles</small></div>
+  <div class="stat"><strong>PKR</strong><small>Currency</small></div>
+  <div class="stat"><strong>Active</strong><small>Store Status</small></div>
+ </div>
+ <div class="panel">
+  <h3>Mobile Management</h3>
+  <p>Product management, stock, customer orders and payment records will be connected in the admin system.</p>
+ </div>
+ <button class="outline-btn" onclick="closeAdmin()">CLOSE ADMIN</button>
+</section>
+
+<div class="modal" id="orderModal">
+ <div class="modal-box">
+  <h2>PLACE YOUR ORDER</h2>
+  <p class="muted" id="selectedMobile"></p>
+  <input id="customerName" placeholder="Your Full Name">
+  <input id="customerPhone" placeholder="Your Phone Number">
+  <select id="orderType">
+   <option value="Cash">Cash Purchase</option>
+   <option value="Installment">Installment Purchase</option>
+  </select>
+  <button class="gold-btn" onclick="sendWhatsApp()">CONTINUE TO WHATSAPP</button>
+  <button class="close" onclick="closeOrder()">CANCEL</button>
+ </div>
+</div>
 
 <footer>
-  © 2026 ABS Brothers Mobile Store
+ <h2>ABS <span>BROTHERS</span></h2>
+ <p>Luxury Mobile Store</p>
+ <br>
+ <p>© 2026 ABS Brothers. All Rights Reserved.</p>
 </footer>
 
 <script>
-  function buyMobile(mobile) {
-    alert("Selected: " + mobile + ". Order system coming next.");
-  }
+let selectedMobile='';
+let currentFilter='all';
 
-  function changeLanguage() {
-    alert("Urdu language system will be added in the next step.");
-  }
+// Replace with your shop WhatsApp number.
+// Use country code without + or spaces.
+const WHATSAPP_NUMBER='92XXXXXXXXXX';
+
+function filterProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.card').forEach(card=>{
+  const name=card.dataset.name.toLowerCase();
+  card.style.display=name.includes(q)?'block':'none';
+ });
+}
+
+function setFilter(type,btn){
+ currentFilter=type;
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+
+ document.querySelectorAll('.card').forEach(card=>{
+  // All three demo products support both purchase types.
+  card.style.display='block';
+ });
+ filterProducts();
+}
+
+function openOrder(mobile,type){
+ selectedMobile=mobile;
+ document.getElementById('selectedMobile').textContent='Mobile: '+mobile;
+ document.getElementById('orderType').value=type;
+ document.getElementById('orderModal').style.display='flex';
+}
+
+function closeOrder(){
+ document.getElementById('orderModal').style.display='none';
+}
+
+function sendWhatsApp(){
+ const name=document.getElementById('customerName').value.trim();
+ const phone=document.getElementById('customerPhone').value.trim();
+ const type=document.getElementById('orderType').value;
+
+ if(!name||!phone){
+  alert('Please enter your name and phone number.');
+  return;
+ }
+
+ if(WHATSAPP_NUMBER.includes('X')){
+  alert('Shop WhatsApp number has not been added yet.');
+  return;
+ }
+
+ const message=
+ 'ABS Brothers Order%0A'+
+ 'Customer: '+encodeURIComponent(name)+'%0A'+
+ 'Phone: '+encodeURIComponent(phone)+'%0A'+
+ 'Mobile: '+encodeURIComponent(selectedMobile)+'%0A'+
+ 'Purchase: '+encodeURIComponent(type);
+
+ window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+message,'_blank');
+}
+
+function openAdmin(){
+ document.getElementById('adminArea').style.display='block';
+ document.getElementById('adminArea').scrollIntoView({behavior:'smooth'});
+}
+
+function closeAdmin(){
+ document.getElementById('adminArea').style.display='none';
+}
 </script>
 
 </body>
