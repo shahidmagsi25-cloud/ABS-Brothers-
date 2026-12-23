@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>ABS Brothers - Mobile Store</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      color: #172033;
+    }
+    header {
+      background: #101827;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 24px; font-weight: bold; }
+    .logo span { color: #f5a623; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .language { background: white; }
+    nav {
+      background: white;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+    nav a { color: #172033; text-decoration: none; }
+    .hero {
+      background: #182943;
+      color: white;
+      margin: 20px;
+      padding: 45px 25px;
+      border-radius: 15px;
+    }
+    .hero h1 { font-size: 35px; }
+    .hero button, .buy {
+      background: #f5a623;
+      color: #172033;
+    }
+    .container { padding: 20px; }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 13px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+    .phone {
+      background: #edf0f5;
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      font-size: 55px;
+    }
+    .price { font-size: 21px; font-weight: bold; }
+    .card button { margin-top: 8px; }
+    .installment {
+      background: #182943;
+      color: white;
+      width: 100%;
+    }
+    footer {
+      background: #101827;
+      color: white;
+      padding: 25px;
+      text-align: center;
+      margin-top: 30px;
+    }
+    @media(max-width:650px) {
+      .products { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 27px; }
+      nav { gap: 12px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ABS <span>BROTHERS</span></div>
+  <button class="language" onclick="changeLanguage()">اردو</button>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#offers">Mobile Offers</a>
+  <a href="#installments">Installments</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+  <h1>Welcome to ABS Brothers</h1>
+  <p>Latest Smartphones at Great Prices</p>
+  <button onclick="location.href='#offers'">Explore Mobiles</button>
+</section>
+
+<section class="container" id="offers">
+  <h2>Today's Top 3 Mobile Offers</h2>
+  <div class="products">
+
+    <div class="card">
+      <div class="phone">📱</div>
+      <h3>Samsung Galaxy</h3>
+      <p>128GB Storage</p>
+      <div class="price">Rs. 59,999</div>
+      <button class="buy" onclick="buyMobile('Samsung Galaxy')">Buy Now</button>
+      <button class="installment" onclick="buyMobile('Samsung Galaxy - Installment')">Installments</button>
+    </div>
+
+    <div class="card">
+      <div class="phone">📱</div>
+      <h3>Infinix Note</h3>
+      <p>256GB Storage</p>
+      <div class="price">Rs. 49,999</div>
+      <button class="buy" onclick="buyMobile('Infinix Note')">Buy Now</button>
+      <button class="installment" onclick="buyMobile('Infinix Note - Installment')">Installments</button>
+    </div>
+
+    <div class="card">
+      <div class="phone">📱</div>
+      <h3>Redmi Note</h3>
+      <p>128GB Storage</p>
+      <div class="price">Rs. 44,999</div>
+      <button class="buy" onclick="buyMobile('Redmi Note')">Buy Now</button>
+      <button class="installment" onclick="buyMobile('Redmi Note - Installment')">Installments</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="installments">
+  <h2>Easy Installment Plans</h2>
+  <p>Buy your favourite mobile with an advance payment and monthly installments.</p>
+</section>
+
+<section class="container" id="contact">
+  <h2>Contact ABS Brothers</h2>
+  <p>WhatsApp ordering will be connected in the next step.</p>
+</section>
+
+<footer>
+  © 2026 ABS Brothers Mobile Store
+</footer>
+
+<script>
+  function buyMobile(mobile) {
+    alert("Selected: " + mobile + ". Order system coming next.");
+  }
+
+  function changeLanguage() {
+    alert("Urdu language system will be added in the next step.");
+  }
+</script>
+
+</body>
+</html>
